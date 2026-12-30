@@ -6,7 +6,16 @@
     "directory": "./public",
     "binding": "ASSETS",
     "run_worker_first": [
-      "/api/*"
+      "/api/*",
+      "/inventario",
+      "/inventario/*"
     ]
-  }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "detodito-inventario",
+      "database_id": "02603972-8be7-4505-a256-eeb3015176d2"
+    }
+  ]
 }
