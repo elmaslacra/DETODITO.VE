@@ -23,7 +23,7 @@ function render(i){
 current=i;document.body.dataset.i=i
 let [name,title,bg,ink,a,f,j,k]=themes[i]
 document.body.style.cssText='--bg:'+bg+';--ink:'+ink+';--accent:'+a+';--fg:'+f
-$('nav').innerHTML=themes.map(([n],x)=>'<button aria-pressed="'+(x===i)+'" class="'+(x===i?'active':'')+'" onclick="go('+x+')">'+esc(n)+'</button>').join('')
+$('nav').innerHTML=themes.map(([n],x)=>x&&x!==i&&!products.some(p=>p[2]===x)?'':'<button aria-pressed="'+(x===i)+'" class="'+(x===i?'active':'')+'" onclick="go('+x+')">'+esc(n)+'</button>').join('')
 if(!q.value) $('nav').scrollLeft=$('.active').offsetLeft-$('nav').clientWidth/2
 j=products.findIndex(p=>(!i||i===p[2])&&p[1]);k=undefined
 $('.hero').hidden=!!q.value||j<0
@@ -49,7 +49,7 @@ async function load(){
  let page=1,pages=1
  try{
  do{
- const r=await fetch('/api/catalogo?page='+page)
+ const r=await fetch('/api/catalogo?page='+page,{cache:'no-store'})
  if(!r.ok)throw Error()
  const data=await r.json()
  pages=data.pages
@@ -59,7 +59,7 @@ async function load(){
  }
  if((page===1&&!modal.open)||(!modal.open&&location.hash.startsWith('#p/')))route()
  else if(!modal.open)render(current)
- $('#state').textContent=page<pages?'Cargando catálogo · '+products.length+' productos':products.length+' productos · Pago contra entrega sujeto a cobertura'
+ $('#state').textContent=page<pages?'Cargando catálogo · '+products.length+' productos':products.length+(products.length===1?' producto':' productos')+' · Pago contra entrega sujeto a cobertura'
  }while(++page<=pages)
  }catch{$('#state').innerHTML='No se pudo cargar todo el catálogo. <button onclick="this.disabled=true;load()">Reintentar</button>'}
 }
